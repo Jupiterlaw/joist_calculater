@@ -351,6 +351,76 @@
       .btn-row { justify-content: stretch; }
       .btn-row button { flex: 1; justify-content: center; }
     }
+
+    @media print {
+      /* Hide interactive elements */
+      .btn, .btn-primary, .btn-ghost,
+      button, input[type="button"], input[type="submit"],
+      .copy-btn, .reset-btn {
+        display: none !important;
+      }
+
+      /* White backgrounds, no shadows */
+      body, .app-shell, .card, .table-wrap {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Single-column layout for print */
+      .app-grid, .field-grid {
+        display: block !important;
+      }
+
+      /* Table formatting */
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        border: 1px solid #999 !important;
+        padding: 4px 6px !important;
+      }
+      th {
+        background: #f0f0f0 !important;
+        font-weight: bold !important;
+        color: #000 !important;
+      }
+
+      /* Headers */
+      .card-title {
+        color: #000 !important;
+        border-bottom: 1px solid #ccc !important;
+      }
+
+      /* Numeric readouts */
+      .pill-stats, .pill-stats strong {
+        color: #000 !important;
+      }
+
+      /* Hide non-essential */
+      .footer-note, .formula, .hint {
+        display: none !important;
+      }
+
+      /* Show inputs as text for reference */
+      input[type="number"] {
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+
+      /* Page-break control */
+      .card {
+        page-break-inside: avoid !important;
+        margin-bottom: 0.5cm !important;
+      }
+    }
   </style>
 </head>
 <body>
